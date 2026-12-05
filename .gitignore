@@ -43,3 +43,6 @@ out/
 
 # Testing
 .nyc_output/
+
+# Firebase Admin credentials
+**/serviceAccountKey.json
