@@ -3,16 +3,17 @@ import React from 'react'
 import { auth, googleProvider } from '../../utils/firebase'
 import api from '../../utils/axios'
 import { FcGoogle } from "react-icons/fc";
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
+import { setUserdata } from '../redux/userSlice';
 
 
 function Home() {
   const {userData} = useSelector(state=> state.user)
-  
+  const dispatch = useDispatch()
   const handleLogin= async (token) => {
     try {
       const {data}= await api.post("/api/auth/login", {token})
-        console.log("Data:", data)
+        dispatch(setUserdata(data))
     } catch (error) {
       console.log(`Error: ${error}`)
     }
